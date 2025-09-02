@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Highcharts 5.0.10 Manual Accessibility</title>
+
+  <!-- Load Highcharts v5.0.10 -->
+  <script src="https://code.highcharts.com/5.0.10/highcharts.js"></script>
+
+  <style>
+    #container {
+      width: 90%;
+      max-width: 700px;
+      margin: 2rem auto;
+      outline: none;
+      border: 2px solid transparent;
+    }
+    #container:focus {
+      border-color: #007bff;
+    }
+    .sr-only {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Chart container with ARIA attributes and keyboard focus -->
+<div id="container"
+     tabindex="0"
+     role="region"
+     aria-label="Line chart showing temperature in Tokyo and New York. Use arrow keys to move between data points.">
+</div>
+
+<!-- Live region for screen reader updates -->
+<div id="sr-update" class="sr-only" aria-live="polite"></div>
+
+<script>
+  // Draw the chart
+  const chart = Highcharts.chart('container', {
+    chart: { type: 'line' },
+    title: { text: 'Monthly Average Temperature' },
+    xAxis: {
+      categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May']
+    },
+    yAxis: {
+      title: { text: 'Temperature (°C)' }
+    },
+    series: [{
+      name: 'Tokyo',
+      data: [7.0, 6.9, 9.5, 14.5, 18.2]
+    }, {
+      name: 'New York',
+      data: [-0.2, 0.8, 5.7, 11.3, 17.0]
+    }]
+  });
+
+  // Keyboard navigation state
+  let seriesIndex = 0;
+  let pointIndex = 0;
+
+  const srUpdate = document.getElementById('sr-update');
+
+  // Function to highlight and describe the current point
+  function highlightPoint() {
+    const series = chart.series[seriesIndex];
+    const point = series.data[pointIndex];
+
+    // Deselect all points
+    chart.series.forEach(s => s.data.forEach(p => p.setState('')));
+
+    // Highlight the current point
+    point.onMouseOver();
+    point.setState('hover');
+
+    // Update screen reader message
+    const category = chart.xAxis[0].categories[pointIndex];
+    srUpdate.textContent = `${series.name}, ${category}: ${point.y} degrees Celsius.`;
+  }
+
+  // Add keyboard navigation
+  document.getElementById('container').addEventListener('keydown', function (e) {
+    const maxPoints = chart.series[0].data.length;
+    const maxSeries = chart.series.length;
+
+    if (e.key === 'ArrowRight') {
+      pointIndex = (pointIndex + 1) % maxPoints;
+    } else if (e.key === 'ArrowLeft') {
+      pointIndex = (pointIndex - 1 + maxPoints) % maxPoints;
+    } else if (e.key === 'ArrowDown') {
+      seriesIndex = (seriesIndex + 1) % maxSeries;
+    } else if (e.key === 'ArrowUp') {
+      seriesIndex = (seriesIndex - 1 + maxSeries) % maxSeries;
+    } else {
+      return; // exit if it's not an arrow key
+    }
+
+    highlightPoint();
+    e.preventDefault();
+  });
+
+  // Initial highlight for screen reader on load
+  highlightPoint();
+</script>
+
+</body>
+</html>

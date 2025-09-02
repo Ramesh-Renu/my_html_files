@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Export JSON to Excel</title>
+  <style>
+    .fader_second {
+      margin: 25px 0 0 0;
+    }
+    button {
+      color: white;
+      background-color: cadetblue;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="fader_second">
+    <button onclick="exportToExcel(dummyData, 'Modules_Data')">Download Excel</button>
+  </div>
+
+  <script>
+    const dummyData = [
+      {
+        main_module_id: 0,
+        module_id: "parent-001",
+        name: "Module A",
+        module_possition: 1,
+        submodule_data: [
+          {
+            submodule_id: "child-101",
+            name: "Submodule A1",
+            parentId: "parent-001",
+            submodule_possition: 1,
+          },
+          {
+            submodule_id: "child-102",
+            name: "Submodule A2",
+            parentId: "parent-001",
+            submodule_possition: 2,
+          },
+        ],
+      },
+      {
+        main_module_id: 0,
+        module_id: "parent-002",
+        name: "Module B",
+        module_possition: 2,
+        submodule_data: [
+          {
+            submodule_id: "child-201",
+            name: "Submodule B1",
+            parentId: "parent-002",
+            submodule_possition: 1,
+          },
+        ],
+      },
+      {
+        main_module_id: 0,
+        module_id: "parent-003",
+        name: "Module C",
+        module_possition: 3,
+        submodule_data: [],
+      },
+    ];
+
+    function exportToExcel(data, fileName = "export") {
+      let table = ` 
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8">
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>Sheet1</x:Name>
+                  <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+        </head>
+        <body>
+        <table border="1">
+          <tr>
+            <th>Module ID</th>
+            <th>Module Name</th>
+            <th>Module Position</th>
+            <th>Submodule ID</th>
+            <th>Submodule Name</th>
+            <th>Submodule Position</th>
+          </tr>`;
+
+      data.forEach((module) => {
+        if (module.submodule_data.length > 0) {
+          module.submodule_data.forEach((sub) => {
+            table += `<tr>
+              <td>${module.module_id}</td>
+              <td>${module.name}</td>
+              <td>${module.module_possition}</td>
+              <td>${sub.submodule_id}</td>
+              <td>${sub.name}</td>
+              <td>${sub.submodule_possition}</td>
+            </tr>`;
+          });
+        } else {
+          table += `<tr>
+            <td>${module.module_id}</td>
+            <td>${module.name}</td>
+            <td>${module.module_possition}</td>
+            <td colspan="3" style="text-align:center;">No Submodules</td>
+          </tr>`;
+        }
+      });
+
+      table += `</table></body></html>`;
+
+      // Create a Blob object with correct Excel MIME type
+      const blob = new Blob(["\ufeff", table], {
+        type: "application/vnd.ms-excel;charset=utf-8;",
+      });
+
+      // Create a downloadable link
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${fileName}.xls`;
+
+      // Append, trigger download, then remove the link
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

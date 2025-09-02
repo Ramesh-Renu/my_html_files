@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Left and Right Arrow Pop-Up Tooltip</title>
+  <style>
+    /* Tooltip container */
+    .tooltip-container {
+      display: inline-block;
+      position: relative;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      margin: 100px;
+    }
+
+    /* Base tooltip styles */
+    .tooltip {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: white;
+      color: black;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid black;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s;
+      white-space: nowrap;
+    }
+
+    /* Show tooltip on hover */
+    .tooltip-container:hover .tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Left Arrow Tooltip */
+    .left-tooltip {
+      right: 100%;
+      margin-right: 8px;
+    }
+
+    .left-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent white transparent transparent;
+    }
+
+    .left-tooltip::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      border-width: 7px;
+      border-style: solid;
+      border-color: transparent black transparent transparent;
+    }
+
+    /* Right Arrow Tooltip */
+    .right-tooltip {
+      left: 100%;
+      margin-left: 8px;
+    }
+
+    .right-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateX(-100%) translateY(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: transparent transparent transparent white;
+    }
+
+    .right-tooltip::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateX(-100%) translateY(-50%);
+      border-width: 7px;
+      border-style: solid;
+      border-color: transparent transparent transparent black;
+    }
+  </style>
+</head>
+<body>
+  <div class="tooltip-container">
+    Hover for Left Arrow Tooltip
+    <div class="tooltip left-tooltip">Left Arrow Tooltip</div>
+  </div>
+
+  <div class="tooltip-container" style="margin-left: 200px;">
+    Hover for Right Arrow Tooltip
+    <div class="tooltip right-tooltip">Right Arrow Tooltip</div>
+  </div>
+</body>
+</html>

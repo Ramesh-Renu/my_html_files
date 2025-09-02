@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tool List</title>
+    <style>
+      .tool_list_icon {
+        overflow: visible;
+        position: relative;
+        width: 10px;
+        height: 10px;
+        background: #ffffff; /* replace $color-white */
+        z-index: 1100;
+      }
+      .tool_list_box {
+        position: relative;
+        margin: 2px 0 0;
+        padding: 0;
+        overflow: visible;
+        width: 3px;
+        height: 3px;
+        background: #ffffff; /* replace $color-white */
+        border: 1px solid #212529;
+        z-index: 1100;
+      }
+      .tool_list_box::before {
+        position: absolute;
+        display: block;
+        content: ' ';
+        top: 1.25px;
+        left: 6px;
+        width: 8px;
+        height: 1px;
+        background: #212529;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tool_list_icon">
+      <p class="tool_list_box"></p>
+      <p class="tool_list_box"></p>
+    </div>
+  </body>
+</html>

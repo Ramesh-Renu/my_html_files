@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>priority-icon</title>
+  <style>
+ .faders-icon {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Space between bars */
+  width: 60px;
+  position: relative;
+  margin: 5px 0 0;
+}
+
+.fader_first {
+  display: flex;
+  align-items: center;
+  background-color: #b0b0b0; /* Light gray */
+  height: 4px;
+  width: 26px;
+  border-radius: 5px 0px 0px 5px;
+  position: relative;
+}
+.fader_second {
+  display: flex;
+  align-items: center;
+  background-color: #b0b0b0; /* Light gray */
+  height: 4px;
+  width: 11px;
+  border-radius: 5px 0px 0px 5px;
+  position: relative;
+}
+
+.slider {
+  position: absolute;
+  width: 4px; /* Width of vertical slider */
+  height: 14px; /* Height of vertical slider */
+  background-color: #b0b0b0; /* Light gray */
+  border-radius: 6px;
+}
+
+
+.fader_first .slider {
+  left: 25px; /* First slider position */
+  top: -5px; /* Move slider up */
+}
+.fader_first .slider::before {
+position: absolute;
+  content: " ";
+  width: 12px;
+  height: 4px;
+  right: -18px;
+  top: 5px;
+  background-color: #b0b0b0; /* Light gray */
+  border-radius: 6px;
+}
+
+.fader_second .slider {
+  left: 10px; /* Second slider position */
+  top: -5px; /* Move slider up */
+}
+.fader_second .slider::before {
+position: absolute;
+  content: " ";
+  width: 28px;
+  height: 4px;
+  right: -33px;
+  top: 5px;
+  background-color: #b0b0b0; /* Light gray */
+  border-radius: 6px;
+}
+
+  </style>
+</head>
+<body>
+<div class="faders-icon">
+  <div class="fader_first">
+    <div class="slider"></div>
+  </div>
+  <div class="fader_second">
+    <div class="slider"></div>
+  </div>
+</div>
+
+</body>
+</html>

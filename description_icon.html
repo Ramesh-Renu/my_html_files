@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Description Icon</title>
+    <style>
+      .description-icon-content {
+        overflow: visible;
+        position: relative;
+        width: -moz-fit-content;
+        width: fit-content;
+        min-width: 14px;
+        max-width: 14px;
+        height: 11px;
+        border-radius: 2px;
+        background: transparent; /* replace color */
+        border: 1px solid #333333;
+        z-index: 1100;
+        padding: 3px 1px 1px 1px;
+        display: flex;
+        flex-direction: column;
+        row-gap: 2px;
+      }
+      .arrow-after {
+        display: block;
+        position: absolute;
+        bottom: 1px;
+        border-left: 1px solid #333333;
+        border-bottom: 1px solid #333333;
+        width: 5.5px;
+        left: 60%;
+        height: 2.5px;
+        transform: rotate(-45deg);
+        background: #ffffff;
+        outline: 3px solid #fff;
+        padding: 0px;
+        background: #ffffff;
+      }
+      .description-lines {
+        display: block;
+        margin: 0;
+        padding: 0;
+        width: 55%;
+        height: 0%;
+        background: transparent;
+        text-align: left;
+        line-height: 0;
+        border-top: 1px solid #333333;
+      }
+      .description-lines-short {
+        display: block;
+        margin: 0;
+        padding: 0;
+        width: 40%;
+        height: 0%;
+        background: transparent;
+        text-align: left;
+        line-height: 0;
+        border-top: 1px solid #333333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="description-icon-content">
+      <span class="description-lines"></span>
+      <span class="description-lines"></span>
+      <span class="description-lines-short"></span>
+      <span class="arrow-after"></span>
+    </div>
+  </body>
+</html>

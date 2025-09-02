@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Switching Workspace</title>
+    <style>
+      .switching_box {
+        width: 50px;
+        height: 50px;
+        font-size: 25px;
+      }
+      .Switching {
+        background-color: #bfbfbf;
+        padding: 8px;
+        height: 60%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        row-gap: 5%;
+      }
+      .bars {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        border-radius: 5em;
+      }
+      .bar-circle {
+        display: block;
+        position: absolute;
+        top: 0.14em;
+        left: 0.15em;
+        width: 21%;
+        height: 50%;
+        background-color: #bfbfbf;
+        border-radius: 50px;
+      }
+      .bar-circle.right {
+        right: 10%;
+        left: initial;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="switching_box" title="Switching Workspace">
+      <div class="Switching Workspace">
+        <div class="bars">
+          <span class="bar-circle"></span>
+        </div>
+        <div class="bars">
+          <span class="bar-circle right"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

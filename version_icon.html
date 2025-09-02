@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pause Status Icon</title>
+    <style>
+      .version-stacked-icon {
+        overflow: visible;
+        position: relative;
+        width: -moz-fit-content;
+        width: fit-content;
+        width: 8px;
+        height: 10px;
+        border-radius: 1px;
+        border: 1px solid blue;
+        z-index: 1;
+        padding: 0px;
+      }
+      .version-lines {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        display: block;
+        margin: auto;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        text-align: left;
+        line-height: 0;
+        border-radius: 0px 1px 0 0;
+        border-top: 1px solid blue;
+        border-right: 1px solid blue;
+      }
+      .version-lines:last-child {
+        top: -7px;
+        right: -7px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="version-stacked-icon">
+      <span class="version-lines"></span>
+      <span class="version-lines"></span>
+    </div>
+  </body>
+</html>

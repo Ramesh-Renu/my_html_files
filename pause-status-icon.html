@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pause Status Icon</title>
+    <style>
+      .pause-icon-content {
+        overflow: visible;
+        position: relative;
+        width: -moz-fit-content;
+        width: fit-content;
+        width: 12px;
+        height: 12px;
+        border-radius: 60px;
+        background: red;
+        z-index: 1;
+        padding: 4px;
+        display: flex;
+        flex-direction: row;
+        column-gap: 1px;
+      }
+      .pause-lines {
+        display: block;
+        margin: auto;
+        padding: 0;
+        width: 0%;
+        height: 80%;
+        background: transparent;
+        text-align: left;
+        line-height: 0;
+        border-right: 2px solid #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="pause-icon-content">
+      <span class="pause-lines"></span>
+      <span class="pause-lines"></span>
+    </div>
+  </body>
+</html>

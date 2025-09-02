@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic CSS Right Arrow</title>
+  <style>
+
+    .arrow {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border: 1px solid #212529;
+      border-left: none;
+      border-bottom: none;
+      transform: rotate(45deg);
+    }
+    
+    .arrow.right {
+      transform: rotate(45deg);
+    }
+
+    .arrow.bottom {
+      transform: rotate(135deg);
+    }
+
+    .arrow.left {
+      transform: rotate(224deg);
+    }
+    .arrow.top {
+      transform: rotate(315deg);
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <div class="arrow left">
+  </div>
+
+</body>
+</html>

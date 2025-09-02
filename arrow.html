@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic CSS Right Arrow</title>
+  <style>
+    :root {
+      --width: 8px;
+      --height: 12px;
+      --bar-thickness: 1px;
+      --rotate-angle: 45deg; /* Adjust this for angle of the arrow lines */
+    }
+
+    .arrow_right {
+      position: relative;
+      width: var(--width);
+      height: var(--height);
+    }
+
+    .arrow_top_line,
+    .arrow_bottom_line {
+      position: absolute;
+      width: 100%;
+      height: var(--bar-thickness);
+      background-color: #212529;
+      left: 0;
+    }
+
+    .arrow_top_line {
+      top: 0;
+      transform-origin: left center;
+      transform: rotate(var(--rotate-angle));
+    }
+
+    .arrow_bottom_line {
+      bottom: 0;
+      transform-origin: left center;
+      transform: rotate(calc(-1 * var(--rotate-angle)));
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="arrow_right">
+    <div class="arrow_top_line"></div>
+    <div class="arrow_bottom_line"></div>
+  </div>
+
+</body>
+</html>

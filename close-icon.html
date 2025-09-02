@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Close Icon</title>
+    <style>
+      .close-html-icon {
+        --size: 16px; /* Icon size */
+        --thickness: 2px; /* Line thickness */
+        --color: #212529;
+
+        width: var(--size);
+        height: var(--size);
+        position: relative;
+        cursor: pointer;
+      }
+
+      .close-html-icon .line-1,
+      .close-html-icon .line-2 {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: var(--thickness);
+        background-color: var(--color);
+        transform-origin: center;
+      }
+
+      .close-html-icon .line-1 {
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      .close-html-icon .line-2 {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="close-html-icon">
+      <div class="line-1"></div>
+      <div class="line-2"></div>
+    </div>
+  </body>
+</html>

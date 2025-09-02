@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock Duedate</title>
+    <style>
+      .timer_clock {
+        overflow: visible;
+        position: relative;
+        width: 11px;
+        height: 11px;
+        border-radius: 50px;
+        background: transparent; /* replace $color-white */
+        border: 1px solid #212529;
+        z-index: 1100;
+        padding: 2px;
+        margin: 0 2px;
+      }
+      .timer_needle {
+        margin: 0 auto;
+        padding: 0;
+        width: 1px;
+        height: 50%;
+        background-color: #212529;
+      }
+      .timer_needle::after {
+        position: absolute;
+        content: " ";
+        width: 1px;
+        height: 25%;
+        background-color: #212529;
+        top: 45%;
+        left: 57%;
+        transform: rotate(-50deg);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="timer_clock">
+      <p class="timer_needle"></p>
+    </div>
+  </body>
+</html>

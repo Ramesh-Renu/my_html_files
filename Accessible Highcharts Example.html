@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Highcharts Example</title>
+  <script src="https://code.highcharts.com/highcharts.js"></script>
+  <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+  <style>
+    #container {
+      width: 100%;
+      max-width: 600px;
+      margin: 2rem auto;
+    }
+  </style>
+</head>
+<body>
+
+<div id="container" aria-label="Monthly average temperature for two cities" role="region"></div>
+
+<script>
+  Highcharts.chart('container', {
+    chart: {
+      type: 'line'
+    },
+    title: {
+      text: 'Monthly Average Temperature'
+    },
+    accessibility: {
+      enabled: true,
+      description: 'Line chart showing monthly average temperatures for Tokyo and New York.',
+      keyboardNavigation: {
+        enabled: true
+      },
+      screenReaderSection: {
+        beforeChartFormat:
+          '<h5>{chartTitle}</h5><div>{typeDescription}</div>'
+      }
+    },
+    xAxis: {
+      categories: ['Jan', 'Feb', 'Mar', 'Apr'],
+      accessibility: {
+        description: 'Months of the year'
+      }
+    },
+    yAxis: {
+      title: {
+        text: 'Temperature (°C)'
+      },
+      accessibility: {
+        description: 'Temperature in degrees Celsius'
+      }
+    },
+    series: [{
+      name: 'Tokyo',
+      data: [7.0, 6.9, 9.5, 14.5]
+    }, {
+      name: 'New York',
+      data: [-0.2, 0.8, 5.7, 11.3]
+    }],
+    plotOptions: {
+      series: {
+        point: {
+          accessibility: {
+            descriptionFormatter: function (point) {
+              return `${point.category}: ${point.y}°C for ${point.series.name}`;
+            }
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

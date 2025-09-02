@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>priority-icon</title>
+  <style>
+/* body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+} */
+
+.diamond-container {
+    position: relative;
+    width: 14px;
+    height: 14px;
+}
+
+.diamond {
+    position: absolute;
+    width: 20%;
+    height: 20%;
+    transform: rotate(45deg);
+}
+
+.diamond:nth-child(1) {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    border: 1px solid #000000;
+}
+
+.diamond:nth-child(2) {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotate(45deg);
+    border: 1px solid #000000;
+}
+
+.diamond:nth-child(3) {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%) rotate(45deg);
+    border: 1px solid #000000;
+}
+
+.diamond:nth-child(4) {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    border: 1px solid #000000;
+}
+
+
+  </style>
+</head>
+<body>
+<div class="diamond-container">
+  <div class="diamond">
+  </div>
+  <div class="diamond">
+  </div>
+  <div class="diamond">
+  </div>
+  <div class="diamond">
+  </div>
+</div>
+
+</body>
+</html>

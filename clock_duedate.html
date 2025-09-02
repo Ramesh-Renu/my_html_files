@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clock Duedate</title>
+    <style>
+      .clock_duedate {
+        overflow: visible;
+        position: relative;
+        left: 20px;
+        top: 0px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50px;
+        background: #ffffff; /* replace $color-white */
+        border: 1px solid #212529;
+        z-index: 1100;
+        padding: 2px;
+      }
+      .clock_duedate::before {
+        position: absolute;
+        content: " ";
+        width: 4px;
+        height: 1px;
+        background-color: #212529;
+        top: -3px;
+        left: 25%;
+      }
+      .clock_duedate::after {
+        position: absolute;
+        content: " ";
+        width: 2px;
+        height: 1px;
+        background-color: #212529;
+        top: 10%;
+        right: -2px;
+        transform: rotate(-24deg);
+      }
+      .clock_needle {
+        margin: 0 auto;
+        padding: 0;
+        width: 1px;
+        height: 4px;
+        background-color: #212529;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="clock_duedate">
+      <p class="clock_needle"></p>
+    </div>
+  </body>
+</html>

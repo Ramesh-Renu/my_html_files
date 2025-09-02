@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>user-icon</title>
+    <style>
+      .user-icon {
+        position: relative;
+        width: 100%;
+        height: 35px;
+        display: inline-block;
+      }
+
+      /* Head (circle) */
+      .user-icon .head {
+        width: 14px;
+        height: 14px;
+        background: #333;
+        border-radius: 50%;
+        position: absolute;
+        top: 2px;
+        left: 13px;
+      }
+
+      /* Body (semi-circle) */
+      .user-icon .body {
+        width: 28px;
+        height: 14px;
+        background: #333;
+        border-radius: 50%/100% 100% 0 0;
+        position: absolute;
+        bottom: 2px;
+        left: 6px;
+      }
+
+      /* Plus symbol */
+      .user-icon .plus {
+        position: absolute;
+        right: -2px;
+        bottom: -2px;
+        width: 14px;
+        height: 14px;
+        background: #fff;
+        border: 2px solid #333;
+        border-radius: 50%;
+        font-size: 12px;
+        line-height: 12px;
+        text-align: center;
+        color: #333;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="user-icon">
+      <div class="head"></div>
+      <div class="body"></div>
+    </div>
+  </body>
+</html>

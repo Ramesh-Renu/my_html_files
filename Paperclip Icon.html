@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paperclip Icon</title>
+    <style>
+      .paperclip {
+        width: 20%;
+        height: 30px;
+        outline: 2px solid #333;
+        border-radius: 30%;
+        transform: rotate(45deg);
+        box-sizing: border-box;
+        position: relative;
+        border-top: none;
+        padding: 8%;
+      }
+      .paperclip-before {
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        background: #ffffff;
+        outline: 1px solid #fff;
+        top: 4%;
+        width: 15%;
+        height: 10%;
+        left: 20%;
+        border-radius: 20% 20% 0 0;
+        z-index: 1000;
+      }
+      .paperclip-inner {
+        position: absolute;
+        top: -53%;
+        width: 20%;
+        height: 85%;
+        outline: 2px solid #333;
+        border-radius: 20%;
+        box-sizing: border-box;
+        padding: 8%;
+      }
+      .paperclip-after {
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        background: transparent;
+        border: 3px solid #ffffff;
+        top: -11%;
+        width: 70%;
+        height: 20%;
+        right: -21%;
+        border-radius: 0% 60% 0% 0%;
+        z-index: 1000;
+        border-left: none;
+        border-bottom: none;
+      }
+      .paperclip-after::after {
+        content: " ";
+        position: absolute;
+        padding: 0;
+        background: #ffffff;
+        border: 2px solid #333;
+        top: -30%;
+        width: 75%;
+        height: 100%;
+        left: -12%;
+        border-radius: 0% 50% 0% 0%;
+        z-index: 1000;
+        border-left: none;
+        border-bottom: none;
+      }
+      .wrapper {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="paperclip">
+        <p class="paperclip-inner"></p>
+        <p class="paperclip-after"></p>
+      </div>
+    </div>
+  </body>
+</html>
